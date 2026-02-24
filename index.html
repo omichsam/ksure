@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KimiSure · complete website · carousel & partners</title>
+    <!-- Tailwind + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* brand colors */
+        :root {
+            --blue: #3C8DBC;
+            --gold: #F7BF00;
+        }
+
+        /* floating animation */
+        @keyframes subtle-float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+        .animate-subtle-float {
+            animation: subtle-float 6s ease-in-out infinite;
+        }
+
+        /* fade in up animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .animate-fade-up-delay {
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        .animate-fade-up-delay-2 {
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* slide in from left animation */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        /* slide in from right animation */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        /* slide in from bottom animation */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-up {
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+
+        /* navigation underline */
+        .nav-underline {
+            position: relative;
+        }
+        .nav-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, var(--blue) 0%, var(--gold) 80%);
+            transition: width 0.2s ease;
+        }
+        .nav-underline:hover::after,
+        .nav-underline.active-nav::after {
+            width: 100%;
+        }
+
+        /* insurance card hover */
+        .insurance-card {
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+        .insurance-card:hover {
+            border-color: var(--gold);
+            background: linear-gradient(145deg, white, #fff9e6);
+            box-shadow: 0 20px 30px -10px rgba(60, 141, 188, 0.15), 0 8px 15px -6px rgba(247, 191, 0, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* badge style */
+        .badge-official {
+            background: linear-gradient(135deg, var(--gold) 0%, #f5d24a 100%);
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        /* stat cards */
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #eaeef2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+        .stat-card:hover {
+            background: #F0F9FF;
+            border-color: var(--blue);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px rgba(60, 141, 188, 0.2);
+        }
+
+        /* service cards */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(60, 141, 188, 0.1);
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(60, 141, 188, 0.05) 0%, rgba(247, 191, 0, 0.05) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 30px 40px -15px rgba(60, 141, 188, 0.3), 0 10px 25px -10px rgba(247, 191, 0, 0.3);
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-icon {
+            transition: all 0.3s ease;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+            background: #e6f0f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 15px -5px rgba(60, 141, 188, 0.2);
+        }
+
+        /* about section specific */
+        .about-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 15px -5px rgba(60, 141, 188, 0.3);
+        }
+
+        /* feature cards */
+        .feature-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(60, 141, 188, 0.2);
+        }
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background: #e6f0f9;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -5px rgba(60, 141, 188, 0.2);
+        }
+
+        /* tab styles */
+        .tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--gold));
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .tab-button:hover::before {
+            transform: translateX(0);
+        }
+        .tab-button.active-tab {
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(60, 141, 188, 0.3);
+        }
+        .tab-button.active-tab::before {
+            display: none;
+        }
+
+        /* tab content animation */
+        .tab-pane {
+            display: none;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        /* product cards inside tabs */
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .product-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 25px -10px rgba(60, 141, 188, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* carousel styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-item {
+            flex: 0 0 100%;
+            padding: 0 1rem;
+        }
+        .carousel-button {
+            transition: all 0.3s ease;
+        }
+        .carousel-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* partner card styles */
+        .partner-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+        .partner-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -10px rgba(60, 141, 188, 0.2);
+        }
+
+        /* contact section styles */
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* background image areas */
+        .hero-bg {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 50%, rgba(60,141,188,0.1) 100%);
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-bg {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .services-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(60,141,188,0.1) 0%, rgba(247,191,0,0.1) 100%);
+            backdrop-filter: blur(2px);
+            z-index: 0;
+        }
+        .services-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .why-choose-bg {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+        }
+
+        .protect-bg {
+            background: linear-gradient(135deg, #ffffff 0%, #faf5e9 100%);
+        }
+
+        .partners-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .contact-bg {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+        }
+
+        .footer-bg {
+            background: linear-gradient(135deg, #1e2a3a 0%, #2d3748 100%);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="bg-gradient-to-r from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-[#3C8DBC]/20 text-sm text-gray-600 py-3">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <span class="flex items-center gap-2"><i class="fas fa-map-pin text-[#3C8DBC] text-sm"></i>225 Fairway Rd, NY 10011</span>
+                <span class="hidden md:flex items-center gap-2"><i class="far fa-envelope text-[#F7BF00] text-sm"></i>info.kimisure.co.ke</span>
+                <span class="flex items-center gap-2"><i class="fas fa-phone-alt text-[#3C8DBC] text-sm"></i>+1 226-507-0468</span>
+            </div>
+            <div class="flex items-center space-x-6 font-medium">
+                <a href="#" class="hover:text-[#3C8DBC] transition flex items-center gap-1"><i class="fas fa-briefcase text-[#F7BF00] text-xs"></i>Careers</a>
+                <a href="#" class="hover:text-[#3C8DBC] transition flex items-center gap-1"><i class="fas fa-newspaper text-[#3C8DBC] text-xs"></i>News & Media</a>
+                <a href="#" class="hover:text-[#3C8DBC] transition flex items-center gap-1"><i class="fas fa-circle-question text-[#F7BF00] text-xs"></i>FAQ</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between border-b border-[#3C8DBC]/20 bg-white/95 backdrop-blur-sm sticky top-0 z-20">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="flex items-baseline text-3xl font-black tracking-tight">
+                <span class="text-[#3C8DBC]">Kimi</span><span class="text-[#F7BF00]">Sure</span>
+            </div>
+            <span class="text-xs font-bold text-[#F7BF00] bg-[#3C8DBC]/10 px-2 py-1 rounded-full">™</span>
+            <div class="flex gap-1.5 ml-2">
+                <span class="w-2 h-2 rounded-full bg-[#3C8DBC]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#F7BF00]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#3C8DBC]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#F7BF00]"></span>
+            </div>
+        </div>
+
+        <!-- navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-gray-700 font-medium">
+            <a href="#" class="nav-underline active-nav text-[#1e2a3a]">Home</a>
+            <a href="#" class="nav-underline text-gray-600 hover:text-gray-900">Pages</a>
+            <a href="#" class="nav-underline text-gray-600 hover:text-gray-900">Insurance</a>
+            <a href="#" class="nav-underline text-gray-600 hover:text-gray-900">Blog</a>
+            <a href="#" class="nav-underline text-gray-600 hover:text-gray-900">Contact</a>
+        </nav>
+
+        <!-- right: search / Q icon -->
+        <div class="flex items-center gap-4">
+            <div class="hidden lg:flex items-center bg-gradient-to-r from-[#3C8DBC]/10 to-[#F7BF00]/10 rounded-full px-5 py-2.5 text-sm border border-[#3C8DBC]/20 focus-within:border-[#F7BF00] focus-within:bg-white transition">
+                <i class="fas fa-search text-[#3C8DBC] mr-2"></i>
+                <input type="text" placeholder="Search..." class="bg-transparent outline-none w-32 placeholder:text-gray-400">
+                <span class="text-[#F7BF00] text-xs ml-2 font-medium">⌘K</span>
+            </div>
+            <div class="h-10 w-10 rounded-full bg-gradient-to-br from-[#3C8DBC] to-[#F7BF00] text-white flex items-center justify-center text-base font-bold shadow-lg shadow-[#3C8DBC]/30">
+                Q
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION with background image ========== -->
+    <div class="hero-bg relative">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <main class="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                    <!-- Left content -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <!-- official badge -->
+                        <div class="inline-flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-[#F7BF00]/30 pl-2 pr-5 py-2 rounded-full shadow-lg animate-fade-up">
+                            <span class="badge-official text-xs px-4 py-1.5 rounded-full">official partner</span>
+                            <span class="text-sm text-gray-700 font-medium flex items-center gap-2">
+                                <i class="fas fa-shield-alt text-[#3C8DBC] text-sm"></i>
+                                licensed in all states
+                            </span>
+                        </div>
+
+                        <!-- headline -->
+                        <h1 class="text-6xl lg:text-7xl font-black leading-tight tracking-tight animate-fade-up">
+                            <span class="text-gray-900">Get your</span>
+                            <span class="relative">
+                                <span class="text-[#F7BF00]"> free quote,</span>
+                                <span class="absolute -bottom-2 left-0 w-full h-2 bg-[#3C8DBC]/30 rounded-full"></span>
+                            </span>
+                            <br>
+                            <span class="text-gray-900">insured in minutes,</span>
+                            <br>
+                            <span class="text-[#3C8DBC] text-5xl lg:text-6xl block mt-2">back to what matters.</span>
+                        </h1>
+
+                        <!-- description -->
+                        <p class="text-xl text-gray-700 max-w-xl leading-relaxed bg-white/80 backdrop-blur-sm p-5 rounded-2xl border-l-8 border-[#F7BF00] shadow-lg animate-fade-up-delay">
+                            <i class="fas fa-quote-left text-[#3C8DBC] mr-2"></i>
+                            We make buying insurance easier by showing you the best options available
+                            and helping you find the perfect policy at a great price — with total transparency.
+                        </p>
+
+                        <!-- category pills -->
+                        <div class="flex flex-wrap gap-3 pt-4 animate-fade-up-delay-2">
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#3C8DBC]">AUTO</span>
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#F7BF00]">HOME</span>
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#3C8DBC]">LIFE</span>
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#F7BF00]">HEALTH</span>
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#3C8DBC]">TRAVEL</span>
+                            <span class="insurance-card px-6 py-3 rounded-xl text-base font-semibold text-gray-700 bg-white shadow-md cursor-pointer transition-all border-l-4q border-[#F7BF00]">DENTAL</span>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="flex flex-wrap items-center gap-6 pt-8 animate-fade-up-delay-2">
+                            <button class="bg-[#3C8DBC] text-white font-bold px-10 py-5 rounded-xl shadow-2xl shadow-[#3C8DBC]/40 hover:shadow-2xl hover:bg-[#2b6e96] transition-all flex items-center gap-3 text-lg">
+                                <i class="fas fa-calendar-check"></i> Request a consultation
+                            </button>
+                            <div class="flex items-center gap-4 bg-white/90 backdrop-blur-sm pl-6 pr-6 py-3 rounded-full border-2 border-[#F7BF00]/50 shadow-lg">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-comment-dots text-[#F7BF00] text-2xl"></i>
+                                    <span class="font-semibold text-gray-800">Chat with an agent</span>
+                                </div>
+                                <span class="h-6 w-px bg-[#3C8DBC]/30"></span>
+                                <span class="text-[#3C8DBC] font-black text-xl">226-507-0468</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right visual -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md animate-subtle-float">
+                            <div class="absolute -inset-6 bg-gradient-to-br from-[#3C8DBC]/30 via-[#F7BF00]/20 to-[#3C8DBC]/30 rounded-[3rem] blur-3xl"></div>
+                            <div class="relative bg-white/95 backdrop-blur-sm rounded-[2rem] border-2 border-[#F7BF00]/30 shadow-2xl p-8">
+                                <!-- header with dots -->
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="flex gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-[#3C8DBC]"></span>
+                                        <span class="w-3 h-3 rounded-full bg-[#F7BF00]"></span>
+                                        <span class="w-3 h-3 rounded-full bg-[#3C8DBC]"></span>
+                                        <span class="w-3 h-3 rounded-full bg-[#F7BF00]"></span>
+                                    </div>
+                                    <span class="text-xs font-bold text-[#3C8DBC] bg-[#F7BF00]/20 px-4 py-1.5 rounded-full border border-[#F7BF00]/30">instant · no spam</span>
+                                </div>
+
+                                <h3 class="text-3xl font-black text-gray-800 mb-2">Your free quote</h3>
+                                <p class="text-base text-gray-500 mb-6">Fill in a few details — 2 min</p>
+
+                                <!-- fields -->
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-4 p-4 border-2 border-[#3C8DBC]/20 rounded-xl bg-gradient-to-r from-white to-[#3C8DBC]/5 hover:border-[#F7BF00] transition-all">
+                                        <i class="fas fa-car text-[#3C8DBC] text-xl w-6"></i>
+                                        <span class="text-gray-800 font-medium">Auto insurance</span>
+                                        <span class="ml-auto text-xs bg-[#F7BF00] text-white font-bold px-3 py-1.5 rounded-full">popular</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-4 border-2 border-[#F7BF00]/20 rounded-xl bg-gradient-to-r from-white to-[#F7BF00]/5 hover:border-[#3C8DBC] transition-all">
+                                        <i class="fas fa-home text-[#F7BF00] text-xl w-6"></i>
+                                        <span class="text-gray-800 font-medium">Home / renters</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-4 border-2 border-[#3C8DBC]/20 rounded-xl bg-gradient-to-r from-white to-[#3C8DBC]/5 hover:border-[#F7BF00] transition-all">
+                                        <i class="fas fa-heartbeat text-[#3C8DBC] text-xl w-6"></i>
+                                        <span class="text-gray-800 font-medium">Health / life</span>
+                                    </div>
+                                </div>
+
+                                <!-- button -->
+                                <button class="w-full mt-8 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-black py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all flex items-center justify-between px-6 text-lg">
+                                    <span>Get my price</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <p class="text-xs text-gray-400 text-center mt-4">*No commitment, no credit check</p>
+                            </div>
+
+                            <!-- trusted badge -->
+                            <div class="absolute -bottom-5 -right-5 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white rounded-full py-3 px-6 shadow-2xl flex items-center gap-3 text-base font-bold">
+                                <i class="fas fa-lock"></i>
+                                <span>Secure & confidential</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ========== STATS / TRUST ROW ========== -->
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="stat-card rounded-2xl p-6 flex items-start gap-4 bg-gradient-to-br from-white to-[#3C8DBC]/5">
+                <div class="w-14 h-14 rounded-xl bg-[#3C8DBC]/20 flex items-center justify-center shrink-0">
+                    <i class="fas fa-building text-2xl text-[#3C8DBC]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-[#3C8DBC]">15+</div>
+                    <div class="text-sm text-gray-500">years of trust</div>
+                </div>
+            </div>
+            <div class="stat-card rounded-2xl p-6 flex items-start gap-4 bg-gradient-to-br from-white to-[#F7BF00]/5">
+                <div class="w-14 h-14 rounded-xl bg-[#F7BF00]/20 flex items-center justify-center shrink-0">
+                    <i class="fas fa-file-signature text-2xl text-[#F7BF00]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-[#F7BF00]">120k</div>
+                    <div class="text-sm text-gray-500">policies issued</div>
+                </div>
+            </div>
+            <div class="stat-card rounded-2xl p-6 flex items-start gap-4 bg-gradient-to-br from-white to-[#3C8DBC]/5">
+                <div class="w-14 h-14 rounded-xl bg-[#3C8DBC]/20 flex items-center justify-center shrink-0">
+                    <i class="fas fa-star text-2xl text-[#3C8DBC]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-[#3C8DBC]">4.9</div>
+                    <div class="text-sm text-gray-500">customer rating</div>
+                </div>
+            </div>
+            <div class="stat-card rounded-2xl p-6 flex items-start gap-4 bg-gradient-to-br from-white to-[#F7BF00]/5">
+                <div class="w-14 h-14 rounded-xl bg-[#F7BF00]/20 flex items-center justify-center shrink-0">
+                    <i class="fas fa-clock text-2xl text-[#F7BF00]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-[#F7BF00]">24/7</div>
+                    <div class="text-sm text-gray-500">support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <div class="about-bg py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left side - image/visual with animation -->
+                <div class="relative animate-slide-left">
+                    <div class="absolute -inset-4 bg-gradient-to-br from-[#3C8DBC]/30 to-[#F7BF00]/30 rounded-[2rem] blur-2xl"></div>
+                    <div class="relative bg-white rounded-[2rem] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" 
+                             alt="Insurance team" 
+                             class="w-full h-auto object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#3C8DBC] to-transparent p-8">
+                            <div class="flex items-center gap-4 text-white">
+                                <i class="fas fa-shield-heart text-4xl"></i>
+                                <div>
+                                    <div class="text-2xl font-black">25+ Years</div>
+                                    <div class="text-white/90">of insurance excellence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side - content -->
+                <div class="space-y-8 animate-slide-right">
+                    <h2 class="text-5xl font-black text-gray-800">
+                        About <span class="text-[#F7BF00]">Assurance</span>
+                    </h2>
+
+                    <h3 class="text-3xl font-bold text-gray-700 leading-tight">
+                        Providing Full Range of <span class="text-[#3C8DBC]">Insurance Services.</span>
+                    </h3>
+
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+                        Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+                        sunt in culpa qui officia when an unknown.
+                    </p>
+
+                    <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-xl border-l-8 border-[#F7BF00]">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                            <i class="fas fa-crown text-[#F7BF00]"></i>
+                            Why We Are The Best?
+                        </h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Molitia modi quae laboriosam nemo minima molestias vitae rerulla eosipn 
+                            explicabo optio acusan provident nisi veniam uravbitur non erat ut orci 
+                            maleada egestas eget ex massa hauris.
+                        </p>
+                    </div>
+
+                    <a href="#" class="inline-flex items-center gap-3 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold px-8 py-4 rounded-xl shadow-2xl hover:shadow-2xl hover:scale-105 transition-all text-lg group">
+                        <i class="fas fa-calendar-check"></i>
+                        Request a Consultation
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== WHY CHOOSE US SECTION ========== -->
+    <div class="why-choose-bg py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section header with animations -->
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-gray-800 mb-4 animate-slide-up">
+                    Insurance for <span class="text-[#F7BF00]">everything</span> right here
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-8"></div>
+                
+                <h3 class="text-3xl font-bold text-gray-700 mb-6 animate-slide-up">
+                    Why should you choose <span class="text-[#3C8DBC]">KimiSure Insurance?</span>
+                </h3>
+                
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-slide-up">
+                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.  
+                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+                    sunt in culpa qui officia when an unknown.
+                </p>
+            </div>
+
+            <!-- Features grid with sliding animations from different directions -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+                <!-- 24/7 Support - slide from left -->
+                <div class="feature-card animate-slide-left">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">24/7 Support</h4>
+                    <p class="text-gray-600">Round-the-clock assistance for all your insurance needs, anytime, anywhere.</p>
+                </div>
+
+                <!-- Online Payments - slide from bottom -->
+                <div class="feature-card animate-slide-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Online Payments</h4>
+                    <p class="text-gray-600">Secure and convenient digital payments with instant confirmation.</p>
+                </div>
+
+                <!-- Quick Claims - slide from bottom (delayed) -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Quick Claims</h4>
+                    <p class="text-gray-600">Fast and hassle-free claims processing with minimal documentation.</p>
+                </div>
+
+                <!-- Expert Advice - slide from right -->
+                <div class="feature-card animate-slide-right">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Expert Advice</h4>
+                    <p class="text-gray-600">Professional guidance from experienced insurance advisors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ENHANCED PROTECT YOUR FUTURE TABBED SECTION ========== -->
+    <div class="protect-bg py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-black text-gray-800 mb-4 animate-slide-up">
+                    Protect you For <span class="text-[#F7BF00]">better Futures</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-8"></div>
+                
+                <h3 class="text-3xl font-bold text-gray-700 mb-6 animate-slide-up">
+                    Compare Quotes and get your <span class="text-[#3C8DBC]">Insurance in Right Way</span>
+                </h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto animate-slide-up">
+                    Choose from our comprehensive insurance products below. Each plan is tailored to provide maximum protection and peace of mind.
+                </p>
+            </div>
+
+            <!-- Tabs navigation -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 animate-slide-up">
+                <button class="tab-button active-tab px-8 py-4 rounded-xl text-lg font-bold border-2 border-[#3C8DBC]/20 bg-white text-gray-700" data-tab="car">
+                    <i class="fas fa-car mr-2"></i>Car Insurance
+                </button>
+                <button class="tab-button px-8 py-4 rounded-xl text-lg font-bold border-2 border-[#3C8DBC]/20 bg-white text-gray-700" data-tab="home">
+                    <i class="fas fa-home mr-2"></i>Home Insurance
+                </button>
+                <button class="tab-button px-8 py-4 rounded-xl text-lg font-bold border-2 border-[#3C8DBC]/20 bg-white text-gray-700" data-tab="health">
+                    <i class="fas fa-heartbeat mr-2"></i>Health Insurance
+                </button>
+                <button class="tab-button px-8 py-4 rounded-xl text-lg font-bold border-2 border-[#3C8DBC]/20 bg-white text-gray-700" data-tab="life">
+                    <i class="fas fa-heart mr-2"></i>Life Insurance
+                </button>
+                <button class="tab-button px-8 py-4 rounded-xl text-lg font-bold border-2 border-[#3C8DBC]/20 bg-white text-gray-700" data-tab="travel">
+                    <i class="fas fa-plane mr-2"></i>Travel Insurance
+                </button>
+            </div>
+
+            <!-- Tab content panes - Each with detailed product information -->
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                <!-- Left column - Main product details (changes with tabs) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Car Insurance Pane -->
+                    <div class="tab-pane active-pane" id="car-pane">
+                        <div class="bg-white rounded-2xl p-8 shadow-xl border-l-8 border-[#3C8DBC]">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-xl bg-[#3C8DBC]/20 flex items-center justify-center">
+                                    <i class="fas fa-car text-3xl text-[#3C8DBC]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-gray-800">Car Insurance</h4>
+                                    <p class="text-[#3C8DBC] font-semibold">Starting at $29/month</p>
+                                </div>
+                                <span class="ml-auto bg-[#F7BF00] text-white px-4 py-2 rounded-full text-sm font-bold">Most Popular</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-[#3C8DBC]"></i>Coverage
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Liability up to $500k</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Collision & Comprehensive</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Uninsured Motorist</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Medical Payments</li>
+                                    </ul>
+                                </div>
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-gem text-[#F7BF00]"></i>Benefits
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> 24/7 Roadside Assistance</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Rental Car Coverage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Accident Forgiveness</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> New Car Replacement</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <span class="font-bold text-[#3C8DBC]">What is Car insurance?</span> Ut enim ad minim veniam, quis nostrud nisi et exercitation ullamco laboris containing Lorem nisi ut aliquip. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            </p>
+                            
+                            <button class="bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all">
+                                Get Car Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Home Insurance Pane -->
+                    <div class="tab-pane" id="home-pane">
+                        <div class="bg-white rounded-2xl p-8 shadow-xl border-l-8 border-[#F7BF00]">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-xl bg-[#F7BF00]/20 flex items-center justify-center">
+                                    <i class="fas fa-home text-3xl text-[#F7BF00]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-gray-800">Home Insurance</h4>
+                                    <p class="text-[#F7BF00] font-semibold">Starting at $45/month</p>
+                                </div>
+                                <span class="ml-auto bg-[#3C8DBC] text-white px-4 py-2 rounded-full text-sm font-bold">Protect Your Home</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-[#3C8DBC]"></i>Coverage
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Dwelling up to $750k</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Personal Property</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Liability Protection</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Additional Living Expenses</li>
+                                    </ul>
+                                </div>
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-gem text-[#F7BF00]"></i>Benefits
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Natural Disaster Coverage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Theft & Vandalism</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Water Damage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Personal Liability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <span class="font-bold text-[#F7BF00]">What is Home insurance?</span> Ut enim ad minim veniam, quis nostrud nisi et exercitation ullamco laboris containing Lorem nisi ut aliquip. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            </p>
+                            
+                            <button class="bg-gradient-to-r from-[#F7BF00] to-[#3C8DBC] text-white font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all">
+                                Get Home Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Health Insurance Pane -->
+                    <div class="tab-pane" id="health-pane">
+                        <div class="bg-white rounded-2xl p-8 shadow-xl border-l-8 border-[#3C8DBC]">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-xl bg-[#3C8DBC]/20 flex items-center justify-center">
+                                    <i class="fas fa-heartbeat text-3xl text-[#3C8DBC]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-gray-800">Health Insurance</h4>
+                                    <p class="text-[#3C8DBC] font-semibold">Starting at $199/month</p>
+                                </div>
+                                <span class="ml-auto bg-[#F7BF00] text-white px-4 py-2 rounded-full text-sm font-bold">Family Plans</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-[#3C8DBC]"></i>Coverage
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Preventive Care 100%</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Prescription Drugs</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Emergency Services</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Mental Health Coverage</li>
+                                    </ul>
+                                </div>
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-gem text-[#F7BF00]"></i>Benefits
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> No Deductible Options</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Telemedicine Included</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Wellness Programs</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Dental & Vision Add-ons</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <span class="font-bold text-[#3C8DBC]">What is Health insurance?</span> Ut enim ad minim veniam, quis nostrud nisi et exercitation ullamco laboris containing Lorem nisi ut aliquip. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            </p>
+                            
+                            <button class="bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all">
+                                Get Health Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Life Insurance Pane -->
+                    <div class="tab-pane" id="life-pane">
+                        <div class="bg-white rounded-2xl p-8 shadow-xl border-l-8 border-[#F7BF00]">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-xl bg-[#F7BF00]/20 flex items-center justify-center">
+                                    <i class="fas fa-heart text-3xl text-[#F7BF00]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-gray-800">Life Insurance</h4>
+                                    <p class="text-[#F7BF00] font-semibold">Starting at $15/month</p>
+                                </div>
+                                <span class="ml-auto bg-[#3C8DBC] text-white px-4 py-2 rounded-full text-sm font-bold">Term & Whole Life</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-[#3C8DBC]"></i>Coverage
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Term Life up to $2M</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Whole Life Coverage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Universal Life Options</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Accidental Death</li>
+                                    </ul>
+                                </div>
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-gem text-[#F7BF00]"></i>Benefits
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> No Medical Exam Options</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Living Benefits</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Cash Value Accumulation</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Flexible Premiums</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <span class="font-bold text-[#F7BF00]">What is Life insurance?</span> Ut enim ad minim veniam, quis nostrud nisi et exercitation ullamco laboris containing Lorem nisi ut aliquip. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            </p>
+                            
+                            <button class="bg-gradient-to-r from-[#F7BF00] to-[#3C8DBC] text-white font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all">
+                                Get Life Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Travel Insurance Pane -->
+                    <div class="tab-pane" id="travel-pane">
+                        <div class="bg-white rounded-2xl p-8 shadow-xl border-l-8 border-[#3C8DBC]">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-xl bg-[#3C8DBC]/20 flex items-center justify-center">
+                                    <i class="fas fa-plane text-3xl text-[#3C8DBC]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-gray-800">Travel Insurance</h4>
+                                    <p class="text-[#3C8DBC] font-semibold">Starting at $9/day</p>
+                                </div>
+                                <span class="ml-auto bg-[#F7BF00] text-white px-4 py-2 rounded-full text-sm font-bold">International</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-[#3C8DBC]"></i>Coverage
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Trip Cancellation</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Medical Emergency</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Lost Baggage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#F7BF00] text-xs"></i> Flight Delay</li>
+                                    </ul>
+                                </div>
+                                <div class="product-card rounded-xl p-4 bg-gray-50">
+                                    <h5 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                        <i class="fas fa-gem text-[#F7BF00]"></i>Benefits
+                                    </h5>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> 24/7 Travel Assistance</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Rental Car Coverage</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> Adventure Sports Add-on</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#3C8DBC] text-xs"></i> COVID-19 Coverage</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <span class="font-bold text-[#3C8DBC]">What is Travel insurance?</span> Ut enim ad minim veniam, quis nostrud nisi et exercitation ullamco laboris containing Lorem nisi ut aliquip. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            </p>
+                            
+                            <button class="bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all">
+                                Get Travel Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shared bullet points list (same for all tabs) -->
+                    <div class="bg-gradient-to-r from-[#3C8DBC]/10 to-[#F7BF00]/10 rounded-2xl p-8">
+                        <h5 class="text-xl font-bold text-gray-800 mb-4">Why choose KimiSure?</h5>
+                        <ul class="grid md:grid-cols-2 gap-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#3C8DBC] text-xl mt-1"></i>
+                                <span class="text-gray-700">Get a home and auto insurance quote and buy online</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#F7BF00] text-xl mt-1"></i>
+                                <span class="text-gray-700">University alumni can save a bundle on home and auto insurance</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#3C8DBC] text-xl mt-1"></i>
+                                <span class="text-gray-700">Quote and buy insurance online in 5 minutes</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#F7BF00] text-xl mt-1"></i>
+                                <span class="text-gray-700">Get more than just insurance with KimiSure Connect</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right column - call to action (same for all tabs) -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-[#F7BF00]/30 animate-slide-right sticky top-28">
+                    <div class="text-center mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-[#3C8DBC] to-[#F7BF00] rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-headset text-white text-4xl"></i>
+                        </div>
+                        <h4 class="text-3xl font-black text-gray-800 mb-2">Need Help?</h4>
+                        <p class="text-gray-600 mb-4">Facing any problem to get a Quote?</p>
+                        <div class="w-16 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-6"></div>
+                        <a href="tel:2265070468" class="inline-flex items-center gap-3 text-4xl font-black text-[#3C8DBC] hover:text-[#F7BF00] transition-colors">
+                            <i class="fas fa-phone-alt"></i>
+                            226-507-0468
+                        </a>
+                    </div>
+                    <div class="border-t-2 border-dashed border-gray-200 pt-6">
+                        <p class="text-gray-600 text-center">
+                            Our licensed experts are available 24/7 to help you compare quotes and find the perfect coverage for your needs.
+                        </p>
+                        <div class="flex justify-center gap-2 mt-4">
+                            <span class="w-2 h-2 rounded-full bg-[#3C8DBC]"></span>
+                            <span class="w-2 h-2 rounded-full bg-[#F7BF00]"></span>
+                            <span class="w-2 h-2 rounded-full bg-[#3C8DBC]"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== INSURANCE SOLUTIONS CAROUSEL SECTION ========== -->
+    <div class="services-bgg relative">
+        <div class="services-overlay"></div>
+        <div class="services-content">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-black text-gray-800 mb-4">Insurance <span class="text-[#F7BF00]">solutions</span></h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-8"></div>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto bg-white/80 backdrop-blur-sm p-4 rounded-2xl">Explore our comprehensive coverage options</p>
+                </div>
+
+                <!-- Carousel container -->
+                <div class="carousel-container relative">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Slide 1: Corporate Insurance -->
+                        <div class="carousel-item">
+                            <div class="service-card max-w-3xl mx-auto">
+                                <div class="service-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <h3 class="text-3xl font-black text-gray-800 mb-4">Corporate Insurance</h3>
+                                <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                                    Comprehensive coverage for businesses of all sizes. Protect your assets, employees, and operations with our tailored corporate insurance solutions.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>General Liability</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Property Insurance</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Workers Compensation</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Business Interruption</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="inline-flex items-center text-[#3C8DBC] font-bold text-lg hover:text-[#F7BF00] transition-colors group">
+                                    Learn More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Personal Insurance -->
+                        <div class="carousel-item">
+                            <div class="service-card max-w-3xl mx-auto">
+                                <div class="service-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <h3 class="text-3xl font-black text-gray-800 mb-4">Personal Insurance</h3>
+                                <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                                    Protect what matters most with our personal insurance plans. From home to auto, we've got you covered.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Home Insurance</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Auto Insurance</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Renters Insurance</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Umbrella Insurance</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="inline-flex items-center text-[#3C8DBC] font-bold text-lg hover:text-[#F7BF00] transition-colors group">
+                                    Learn More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Liability Insurance -->
+                        <div class="carousel-item">
+                            <div class="service-card max-w-3xl mx-auto">
+                                <div class="service-icon">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                                <h3 class="text-3xl font-black text-gray-800 mb-4">Liability Insurance</h3>
+                                <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                                    Specialized liability coverage to protect you from claims and lawsuits. Essential for professionals and businesses.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Professional Liability</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Product Liability</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Cyber Liability</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i class="fas fa-check-circle text-[#F7BF00]"></i>
+                                        <span>Employment Practices</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="inline-flex items-center text-[#3C8DBC] font-bold text-lg hover:text-[#F7BF00] transition-colors group">
+                                    Learn More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel controls -->
+                    <button id="prevBtn" class="carousel-button absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center text-[#3C8DBC] hover:text-[#F7BF00] transition-all z-10">
+                        <i class="fas fa-chevron-left text-2xl"></i>
+                    </button>
+                    <button id="nextBtn" class="carousel-button absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center text-[#3C8DBC] hover:text-[#F7BF00] transition-all z-10">
+                        <i class="fas fa-chevron-right text-2xl"></i>
+                    </button>
+
+                    <!-- Carousel indicators -->
+                    <div class="flex justify-center gap-3 mt-8">
+                        <span class="carousel-dot w-3 h-3 rounded-full bg-[#3C8DBC] cursor-pointer transition-all" data-index="0"></span>
+                        <span class="carousel-dot w-3 h-3 rounded-full bg-gray-300 cursor-pointer transition-all" data-index="1"></span>
+                        <span class="carousel-dot w-3 h-3 rounded-full bg-gray-300 cursor-pointer transition-all" data-index="2"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CLIENTS / MARKET CATEGORY SECTION ========== -->
+    <div class="partners-bg py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-gray-800 mb-4">Our <span class="text-[#F7BF00]">Clients</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-8"></div>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Trusted by businesses and individuals across various industries</p>
+            </div>
+
+            <!-- Client categories grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="partner-card rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-[#3C8DBC]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-building text-3xl text-[#3C8DBC]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Corporate</h3>
+                    <p class="text-gray-600">500+ companies</p>
+                </div>
+                <div class="partner-card rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-[#F7BF00]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-tie text-3xl text-[#F7BF00]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Professionals</h3>
+                    <p class="text-gray-600">2,000+ individuals</p>
+                </div>
+                <div class="partner-card rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-[#3C8DBC]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-store text-3xl text-[#3C8DBC]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Small Business</h3>
+                    <p class="text-gray-600">1,200+ businesses</p>
+                </div>
+                <div class="partner-card rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-[#F7BF00]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-family text-3xl text-[#F7BF00]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Families</h3>
+                    <p class="text-gray-600">5,000+ families</p>
+                </div>
+            </div>
+
+            <!-- Partners section -->
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-8">Our <span class="text-[#3C8DBC]">Trusted Partners</span></h3>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 items-center">
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/3C8DBC/ffffff?text=Partner+1" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/F7BF00/ffffff?text=Partner+2" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/3C8DBC/ffffff?text=Partner+3" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/F7BF00/ffffff?text=Partner+4" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/3C8DBC/ffffff?text=Partner+5" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+                <div class="partner-card rounded-xl p-4">
+                    <img src="https://via.placeholder.com/150x50/F7BF00/ffffff?text=Partner+6" alt="Partner" class="w-full h-auto grayscale hover:grayscale-0 transition-all">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CONTACT INFO SECTION ========== -->
+    <div class="contact-bg py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-gray-800 mb-4">Get in <span class="text-[#F7BF00]">Touch</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] mx-auto rounded-full mb-8"></div>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">We're here to help with any questions or concerns</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Phone -->
+                <div class="contact-item text-center">
+                    <div class="contact-icon mx-auto mb-4">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Call Us</h3>
+                    <p class="text-gray-600 mb-1">+1 226-507-0468</p>
+                    <p class="text-gray-500 text-sm">24/7 Support</p>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-item text-center">
+                    <div class="contact-icon mx-auto mb-4">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Email Us</h3>
+                    <p class="text-gray-600 mb-1">info@Kimisure.com</p>
+                    <p class="text-gray-500 text-sm">support@Kimisure.com</p>
+                </div>
+
+                <!-- Location -->
+                <div class="contact-item text-center">
+                    <div class="contact-icon mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Visit Us</h3>
+                    <p class="text-gray-600 mb-1">225 Fairway Rd</p>
+                    <p class="text-gray-500 text-sm">NY 10011, USA</p>
+                </div>
+
+                <!-- Hours -->
+                <div class="contact-item text-center">
+                    <div class="contact-icon mx-auto mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Business Hours</h3>
+                    <p class="text-gray-600 mb-1">Mon-Fri: 9am - 8pm</p>
+                    <p class="text-gray-500 text-sm">Sat-Sun: 10am - 4pm</p>
+                </div>
+            </div>
+
+            <!-- Contact form teaser -->
+            <div class="mt-16 max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-[#F7BF00]/30">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Send us a message</h3>
+                    <form class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[#3C8DBC] transition">
+                            <input type="email" placeholder="Your Email" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[#F7BF00] transition">
+                        </div>
+                        <input type="text" placeholder="Subject" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[#3C8DBC] transition">
+                        <textarea rows="4" placeholder="Your Message" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[#F7BF00] transition"></textarea>
+                        <button class="w-full bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold py-3 rounded-xl hover:shadow-lg transition-all">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer-bg text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="text-3xl font-black text-white">Assure</span><span class="text-3xl font-black text-[#F7BF00]">na</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Your trusted partner for comprehensive insurance solutions. Protecting what matters most since 1995.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#F7BF00] transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#F7BF00] transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#F7BF00] transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#F7BF00] transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Our Services</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Insurance Plans</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Get a Quote</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Claims Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#F7BF00] transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe to get updates on new products and special offers.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Your email" class="w-full p-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-[#F7BF00]">
+                        <button class="w-full bg-gradient-to-r from-[#3C8DBC] to-[#F7BF00] text-white font-bold py-3 rounded-xl hover:shadow-lg transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="border-t border-white/10 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 KimiSure, Inc. All rights reserved. Official insurance advisor.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- chat bubble -->
+    <div class="fixed bottom-8 right-8 group cursor-pointer z-30">
+        <div class="absolute inset-0 bg-[#F7BF00] rounded-full blur-xl opacity-50 group-hover:opacity-70 transition"></div>
+        <div class="relative bg-gradient-to-br from-[#3C8DBC] to-[#F7BF00] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all">
+            <i class="fas fa-comment text-2xl"></i>
+        </div>
+        <span class="absolute top-0 right-20 bg-white border-2 border-[#F7BF00] text-[#3C8DBC] text-sm whitespace-nowrap py-2 px-4 rounded-full shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 font-bold">
+            Official support 24/7
+        </span>
+    </div>
+
+    <!-- interactive script with tab and carousel functionality -->
+    <script>
+        (function () {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanes = {
+                car: document.getElementById('car-pane'),
+                home: document.getElementById('home-pane'),
+                health: document.getElementById('health-pane'),
+                life: document.getElementById('life-pane'),
+                travel: document.getElementById('travel-pane')
+            };
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active-tab');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active-tab');
+                    
+                    // Get tab name
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Hide all panes
+                    Object.values(tabPanes).forEach(pane => {
+                        if (pane) {
+                            pane.classList.remove('active-pane');
+                        }
+                    });
+                    
+                    // Show selected pane
+                    if (tabPanes[tabName]) {
+                        tabPanes[tabName].classList.add('active-pane');
+                    }
+                });
+            });
+
+            // Carousel functionality
+            const track = document.getElementById('carouselTrack');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dots = document.querySelectorAll('.carousel-dot');
+            let currentIndex = 0;
+            const totalSlides = 3;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('bg-[#3C8DBC]');
+                        dot.classList.remove('bg-gray-300');
+                    } else {
+                        dot.classList.remove('bg-[#3C8DBC]');
+                        dot.classList.add('bg-gray-300');
+                    }
+                });
+            }
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel();
+            });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+
+            // category pills
+            const pills = document.querySelectorAll('.insurance-card');
+            pills.forEach(pill => {
+                pill.addEventListener('click', function () {
+                    const cat = this.innerText.trim();
+                    const cardHeader = document.querySelector('.bg-white/95 h3');
+                    if (cardHeader) {
+                        cardHeader.innerText = `✨ ${cat} quote ready`;
+                        setTimeout(() => {
+                            cardHeader.innerText = 'Your free quote';
+                        }, 1200);
+                    }
+                });
+            });
+
+            // consultation button
+            const consultBtn = document.querySelector('button.bg-\\[\\#3C8DBC\\]');
+            consultBtn?.addEventListener('click', () => {
+                alert('A licensed consultant will reach out within minutes (demo)');
+            });
+
+            // get my price button
+            const priceBtn = document.querySelector('.bg-gradient-to-r.from-\\[\\#3C8DBC\\]');
+            priceBtn?.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Demo: your quote would be calculated now.');
+            });
+
+            // chat bubble click
+            const chat = document.querySelector('.fixed.bottom-8');
+            chat?.addEventListener('click', () => {
+                alert('💬 Official chat — how can we help you?');
+            });
+
+            // Learn More links
+            const learnMoreLinks = document.querySelectorAll('.service-card a');
+            learnMoreLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('📄 More information about this insurance type (demo)');
+                });
+            });
+
+            // About section consultation link
+            const aboutLink = document.querySelector('.about-bg a[href="#"]');
+            aboutLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('📋 Consultation request received (demo)');
+            });
+
+            // Feature cards click
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const feature = this.querySelector('h4')?.innerText || 'feature';
+                    alert(`✨ Learn more about ${feature} (demo)`);
+                });
+            });
+
+            // Protect section phone number click
+            const phoneLink = document.querySelector('a[href="tel:2265070468"]');
+            phoneLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('📞 Calling our support line (demo)');
+            });
+
+            // Quote buttons in tabs
+            const quoteButtons = document.querySelectorAll('.tab-pane button');
+            quoteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const quoteType = this.innerText.replace('Get ', '').replace(' Quote', '');
+                    alert(`✨ Getting your ${quoteType} quote now! (demo)`);
+                });
+            });
+
+            // Contact form submit
+            const contactForm = document.querySelector('.contact-bg form');
+            contactForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('📨 Thank you for your message! We will respond within 24 hours (demo)');
+            });
+
+            // Newsletter submit
+            const newsletterForm = document.querySelector('footer form');
+            newsletterForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('📧 Thank you for subscribing to our newsletter! (demo)');
+            });
+        })();
+    </script>
+</body>
+</html>
